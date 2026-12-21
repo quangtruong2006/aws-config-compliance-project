@@ -1,14 +1,29 @@
-# Kiểm thử AWS Config tuần 2
+# Kết quả kiểm thử AWS Config tuần 2
 
-Phiên thực hành bổ sung diễn ra ngày 21/12/2026 tại AWS Academy Learner Lab, vùng `us-east-1`.
+Phiên bổ sung ngày **21/12/2026**, AWS Academy Learner Lab, vùng `us-east-1`. Giờ trong bảng dùng UTC+7.
 
 | Kiểm tra | Kết quả |
 |---|---|
-| Hạ tầng tuần 1 | VPC và subnet ở trạng thái `available`. SG thử nghiệm có 0 ingress. Bucket test bật cả bốn tùy chọn Block Public Access. |
-| Sửa tag SG | Sửa `Project` từ `AWS-Config-Complian` thành `AWS-Config-Compliance`. |
-| IAM Recorder | `LabRole` có trust Lambda. Truy vấn role tin cậy AWS Config trả danh sách rỗng. Recorder, Delivery Channel và các rule còn chờ quyền. |
-| Kiểm thử cục bộ | 10/10 unit test qua. Lệnh `python -m unittest discover -s tests -v`. |
-| Gọi Lambda trực tiếp | Hai lần gọi tại Learner Lab trả HTTP 200, `FunctionError=null`, lần lượt `COMPLIANT` và `NON_COMPLIANT`. Payload mô phỏng trường hợp đủ tag và thiếu Owner. |
-| Trạng thái cuối phiên | Biến TestMode đã gỡ. Lambda còn ở trạng thái Active, CloudWatch Logs giữ 7 ngày. |
+| Recorder | `AWSServiceRoleForConfig` được AWS tạo và sử dụng. Recorder chạy với ba loại tài nguyên S3 Bucket, Security Group và EBS Volume. |
+| Delivery Channel | Snapshot giao vào bucket S3 riêng lúc **11:47:46**, trạng thái `SUCCESS`. |
+| Lambda độc lập | 10/10 unit test đạt. Hai lần gọi với payload mô phỏng và `PutEvaluations TestMode` trả `COMPLIANT` khi đủ tag, `NON_COMPLIANT` khi thiếu Owner. |
+| Lambda tích hợp | Config gọi Lambda qua quyền resource-based và ghi đánh giá thật cho Security Group. TestMode đã được gỡ trước tích hợp. |
+| Phạm vi SG và EBS | Security Group thử có 0 ingress. Volume gp3 8 GB mã hóa gắn vào EC2 thử không có IP công khai. |
 
-Các ca Lambda sử dụng `PutEvaluations TestMode`. Cần chạy đánh giá trên AWS Config sau khi có Recorder để kiểm chứng 6 managed rules và Custom Rule trên tài nguyên thật. Ảnh và log CLI gốc được lưu để nộp riêng trên cổng đề tài.
+## Đánh giá tài nguyên thật
+
+Bảng lấy trường `ComplianceType` và `ResultRecordedTime` qua `aws configservice get-compliance-details-by-config-rule`, lọc theo ID tài nguyên trong phạm vi từng rule. Bản ghi công khai dùng tên đại diện tài nguyên. [Dữ liệu TSV](../evidence/week-2/config-evaluations.tsv).
+
+| Rule | Tài nguyên | Trước khi sửa S3 | Lần đối chiếu cuối |
+|---|---|---|---|
+| `s3-bucket-level-public-access-prohibited` | Test S3 bucket | `COMPLIANT` 11:48:21 | `COMPLIANT` 11:53:41 |
+| `s3-bucket-public-read-prohibited` | Test S3 bucket | `COMPLIANT` 11:49:14 | `COMPLIANT` 11:53:41 |
+| `s3-bucket-ssl-requests-only` | Test S3 bucket | `NON_COMPLIANT` 11:48:21 | `COMPLIANT` 11:53:41 |
+| `s3-bucket-versioning-enabled` | Test S3 bucket | `NON_COMPLIANT` 11:51:25 | `COMPLIANT` 11:53:41 |
+| `restricted-ssh` | Test security group | Chờ đánh giá | `COMPLIANT` 11:53:13 |
+| `custom-required-project-tags` | Test security group | Chờ đánh giá | `COMPLIANT` 11:53:12 |
+| `encrypted-volumes` | Test EBS volume | Chờ đánh giá | `COMPLIANT` 11:53:14 |
+
+Hai rule S3 báo vi phạm vì bucket thiếu chính sách bắt buộc HTTPS và chưa bật Versioning. Đã thêm `Deny` cho yêu cầu `aws:SecureTransport=false` và bật Versioning trên cùng bucket. Config thu cấu hình thay đổi lúc 11:52:59 và ghi cả hai rule `COMPLIANT` lúc 11:53:41. Đây là kiểm thử khắc phục thủ công. Các ca SSH và truy cập công khai kiểm tra cấu hình đang được bảo vệ.
+
+Lần đọc cuối xác nhận **7/7 `COMPLIANT`**. Sau khi lưu kết quả, Recorder dừng lúc 11:54:37 và EC2 thử nghiệm chuyển sang `terminated`. Cấu hình SSM Automation và kiểm thử khắc phục tự động còn ở kế hoạch tuần 3.

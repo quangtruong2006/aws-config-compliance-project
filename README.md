@@ -29,14 +29,14 @@ AWS Config, Amazon EC2, Amazon EBS, Amazon S3, Amazon VPC, AWS IAM, AWS Lambda, 
 - [x] Sửa tag `Project` của Security Group và xác nhận lại trong Learner Lab.
 - [x] Chuẩn bị Recorder, Delivery Channel, 6 Managed Rules và 1 Custom Rule dưới dạng JSON.
 - [x] Triển khai Lambda custom rule và kiểm thử độc lập trên Learner Lab.
-- [ ] Có role Recorder được phép và có trust cho AWS Config.
-- [ ] Chạy Recorder và kiểm thử đánh giá của 7 quy tắc trên AWS Config.
+- [x] Xác minh `AWSServiceRoleForConfig` cho Recorder và giao snapshot vào S3.
+- [x] Chạy và kiểm tra đánh giá thật của 6 managed rules và 1 custom rule trong Learner Lab.
 - [ ] Tích hợp Auto Remediation.
-- [ ] Kiểm thử và đánh giá kết quả.
+- [ ] Kiểm thử tích hợp end-to-end với SSM Automation.
 
-## Hạn chế hiện tại
+## Kết quả tuần 2
 
-CloudShell kiểm tra ngày 21/12/2026 tại `us-east-1` cho thấy `LabRole` tin cậy Lambda và thiếu trust cho AWS Config. Truy vấn IAM chưa tìm thấy role có principal dịch vụ AWS Config. Lambda đã trả `COMPLIANT` và `NON_COMPLIANT` khi gọi trực tiếp với `PutEvaluations TestMode`. Cần role Recorder phù hợp để AWS Config ghi nhận và đánh giá tài nguyên thật.
+Ngày 21/12/2026 tại Learner Lab `us-east-1`, Recorder dùng `AWSServiceRoleForConfig` và giao snapshot vào S3 thành công. AWS Config lưu đủ 7 kết quả trên tài nguyên thử. Hai quy tắc S3 chuyển từ `NON_COMPLIANT` sang `COMPLIANT` sau khi bắt buộc HTTPS và bật Versioning. Lần đối chiếu cuối có 7/7 quy tắc `COMPLIANT`. Hai thay đổi S3 được áp dụng thủ công. SSM Automation nằm trong kế hoạch tuần 3.
 
 - [Cấu hình và trình tự triển khai](docs/week-2-setup.md)
 - [Ma trận kiểm thử](tests/week-2-results.md)

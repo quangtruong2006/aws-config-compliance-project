@@ -1,0 +1,12 @@
+Phase	Region	Rule	Resource	Compliance	ResultRecordedTime
+before-s3-fix	us-east-1	s3-bucket-level-public-access-prohibited	Test S3 bucket	COMPLIANT	2026-12-21T11:48:21.047000+07:00
+before-s3-fix	us-east-1	s3-bucket-public-read-prohibited	Test S3 bucket	COMPLIANT	2026-12-21T11:49:14.264000+07:00
+before-s3-fix	us-east-1	s3-bucket-ssl-requests-only	Test S3 bucket	NON_COMPLIANT	2026-12-21T11:48:21.057000+07:00
+before-s3-fix	us-east-1	s3-bucket-versioning-enabled	Test S3 bucket	NON_COMPLIANT	2026-12-21T11:51:25.673000+07:00
+final	us-east-1	s3-bucket-level-public-access-prohibited	Test S3 bucket	COMPLIANT	2026-12-21T11:53:41.192000+07:00
+final	us-east-1	s3-bucket-public-read-prohibited	Test S3 bucket	COMPLIANT	2026-12-21T11:53:41.307000+07:00
+final	us-east-1	s3-bucket-ssl-requests-only	Test S3 bucket	COMPLIANT	2026-12-21T11:53:41.360000+07:00
+final	us-east-1	s3-bucket-versioning-enabled	Test S3 bucket	COMPLIANT	2026-12-21T11:53:41.264000+07:00
+final	us-east-1	restricted-ssh	Test security group	COMPLIANT	2026-12-21T11:53:13.016000+07:00
+final	us-east-1	custom-required-project-tags	Test security group	COMPLIANT	2026-12-21T11:53:12.888000+07:00
+final	us-east-1	encrypted-volumes	Test EBS volume	COMPLIANT	2026-12-21T11:53:14.451000+07:00
