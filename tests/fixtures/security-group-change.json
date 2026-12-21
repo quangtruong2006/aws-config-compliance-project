@@ -1,0 +1,6 @@
+{
+  "invokingEvent": "{\"messageType\":\"ConfigurationItemChangeNotification\",\"configurationItem\":{\"resourceType\":\"AWS::EC2::SecurityGroup\",\"resourceId\":\"sg-00000000000000000\",\"configurationItemStatus\":\"OK\",\"configurationItemCaptureTime\":\"2026-12-21T03:00:00.000Z\",\"tags\":{\"Project\":\"AWS-Config-Compliance\",\"Owner\":\"24110367\"}}}",
+  "ruleParameters": "{\"Project\":\"AWS-Config-Compliance\",\"Owner\":\"24110367\"}",
+  "eventLeftScope": false,
+  "resultToken": "local-test-token"
+}
