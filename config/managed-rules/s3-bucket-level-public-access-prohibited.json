@@ -1,0 +1,6 @@
+{
+  "ConfigRuleName": "s3-bucket-level-public-access-prohibited",
+  "Scope": {"ComplianceResourceTypes": ["AWS::S3::Bucket"]},
+  "Source": {"Owner": "AWS", "SourceIdentifier": "S3_BUCKET_LEVEL_PUBLIC_ACCESS_PROHIBITED"},
+  "EvaluationModes": [{"Mode": "DETECTIVE"}]
+}

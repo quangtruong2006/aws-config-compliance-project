@@ -1,0 +1,18 @@
+{
+  "ConfigRuleName": "custom-required-project-tags",
+  "Description": "Checks the expected Project and Owner tags on a project security group.",
+  "Scope": {
+    "ComplianceResourceTypes": ["AWS::EC2::SecurityGroup"],
+    "ComplianceResourceId": "<TEST_SECURITY_GROUP_ID>"
+  },
+  "Source": {
+    "Owner": "CUSTOM_LAMBDA",
+    "SourceIdentifier": "<LAMBDA_FUNCTION_ARN>",
+    "SourceDetails": [
+      {"EventSource": "aws.config", "MessageType": "ConfigurationItemChangeNotification"},
+      {"EventSource": "aws.config", "MessageType": "OversizedConfigurationItemChangeNotification"}
+    ]
+  },
+  "InputParameters": "{\"Project\":\"AWS-Config-Compliance\",\"Owner\":\"24110367\"}",
+  "EvaluationModes": [{"Mode": "DETECTIVE"}]
+}

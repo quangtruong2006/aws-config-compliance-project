@@ -1,0 +1,5 @@
+{
+  "name": "aws-config-compliance-delivery",
+  "s3BucketName": "<PRIVATE_CONFIG_DELIVERY_BUCKET>",
+  "s3KeyPrefix": "config"
+}
