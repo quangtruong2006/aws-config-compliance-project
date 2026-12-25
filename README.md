@@ -31,8 +31,8 @@ AWS Config, Amazon EC2, Amazon EBS, Amazon S3, Amazon VPC, AWS IAM, AWS Lambda, 
 - [x] Triển khai Lambda custom rule và kiểm thử độc lập trên Learner Lab.
 - [x] Xác minh `AWSServiceRoleForConfig` cho Recorder và giao snapshot vào S3.
 - [x] Chạy và kiểm tra đánh giá thật của 6 managed rules và 1 custom rule trong Learner Lab.
-- [ ] Tích hợp Auto Remediation.
-- [ ] Kiểm thử tích hợp end-to-end với SSM Automation.
+- [x] Tích hợp Auto Remediation cho S3 Versioning.
+- [x] Kiểm thử tích hợp end-to-end với SSM Automation.
 
 ## Kết quả tuần 2
 
@@ -41,7 +41,17 @@ Ngày 21/12/2026 tại Learner Lab `us-east-1`, Recorder dùng `AWSServiceRoleFo
 - [Cấu hình và trình tự triển khai](docs/week-2-setup.md)
 - [Ma trận kiểm thử](tests/week-2-results.md)
 
+## Tuần 3 · Tích hợp và giám sát
+
+Ngày 25/12/2026, AWS Config phát hiện Versioning bị tạm dừng trên bucket thử lúc 16:11:41. Dịch vụ tự gọi Systems Manager Automation lúc 16:12:22 và hoàn thành bước ConfigureVersioning lúc 16:12:23. Thử nghiệm dùng một rule giới hạn theo tên bucket. Bucket nhận snapshot và Security Group nằm ngoài phạm vi sửa.
+
+- [Sơ đồ luồng triển khai](architecture/week-3.md)
+- [Hướng dẫn kiểm thử và khôi phục](docs/week-3-setup.md)
+- [Điều kiện tạo cấu hình SSM](remediation/prepare.py)
+- [Kiểm tra 7 rule và CloudWatch](tests/smoke-week3.md)
+- [Đối chiếu hai ca khắc phục](tests/week-3-results.md)
+
 ## Sử dụng AI
 
-ChatGPT hỗ trợ nghiên cứu, thiết kế kiến trúc, hướng dẫn triển khai và xử lý lỗi. Kết quả thực hành được kiểm tra trực tiếp trên AWS Learner Lab.
+ChatGPT hỗ trợ nghiên cứu, thiết kế kiến trúc, hướng dẫn triển khai và xử lý lỗi. Tuần 3, Codex viết mã và kiểm thử, thao tác CloudShell trên Learner Lab, đối chiếu dữ liệu AWS và soạn tài liệu.
 

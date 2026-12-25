@@ -1,1 +1,4 @@
 __pycache__/
+
+# Private portal submission (includes AWS console account and student details)
+/reports/tuan-3/
