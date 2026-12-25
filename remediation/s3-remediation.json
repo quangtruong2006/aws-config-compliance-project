@@ -1,0 +1,20 @@
+[
+  {
+    "ConfigRuleName": "s3-bucket-versioning-enabled",
+    "TargetType": "SSM_DOCUMENT",
+    "TargetId": "AWS-ConfigureS3BucketVersioning",
+    "TargetVersion": "1",
+    "ResourceType": "AWS::S3::Bucket",
+    "Parameters": {
+      "BucketName": {"ResourceValue": {"Value": "RESOURCE_ID"}},
+      "VersioningState": {"StaticValue": {"Values": ["Enabled"]}},
+      "AutomationAssumeRole": {"StaticValue": {"Values": ["<LAB_ROLE_ARN>"]}}
+    },
+    "Automatic": true,
+    "MaximumAutomaticAttempts": 2,
+    "RetryAttemptSeconds": 120,
+    "ExecutionControls": {
+      "SsmControls": {"ConcurrentExecutionRatePercentage": 1, "ErrorPercentage": 1}
+    }
+  }
+]
